@@ -1,0 +1,64 @@
+/* =========================================================================
+   Misión de Dios Perú — Sistema de diseño (tokens)
+   Identidad de ONG confiable: azul institucional (confianza) + dorado
+   cálido (esperanza/calidez humana). Deliberadamente distinto de otros
+   proyectos: sin terracota/madera rural, sin azul frío clínico.
+   ========================================================================= */
+
+:root {
+  /* ---------- Color primario (confianza institucional) ---------- */
+  --color-primario: #1b5fa6;
+  --color-primario-oscuro: #123f70;
+  --color-primario-claro: #eaf2fb;
+
+  /* ---------- Color de acento (esperanza / calidez humana) ---------- */
+  --color-acento: #e8a33d;
+  --color-acento-oscuro: #c6822a;
+  --color-acento-claro: #fdf1de;
+
+  /* ---------- Verde esperanza (uso secundario: impacto, logros) ---------- */
+  --color-verde: #2e8b57;
+  --color-verde-claro: #e7f4ed;
+
+  /* ---------- Neutros ---------- */
+  --color-texto: #1f2a37;
+  --color-texto-muted: #5b6b7c;
+  --color-fondo: #ffffff;
+  --color-fondo-alterno: #f4f7fb;
+  --color-borde: #e2e8f0;
+
+  /* ---------- Tipografía ---------- */
+  --font-principal: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+
+  /* ---------- Bordes y radios ---------- */
+  --radius-sm: .55rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+
+  /* ---------- Sombras ---------- */
+  --shadow-sm: 0 2px 10px rgba(18, 41, 66, .08);
+  --shadow-md: 0 14px 32px -10px rgba(18, 41, 66, .18);
+  --shadow-lg: 0 26px 55px -18px rgba(18, 41, 66, .26);
+
+  /* ---------- Layout ---------- */
+  --container-max: 1200px;
+  --container-padding: 1.25rem;
+  --section-padding: clamp(3.5rem, 8vw, 6rem);
+  --header-height: 4.75rem;
+
+  --transition-fast: .2s ease;
+  --transition-medium: .35s ease;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-padding: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --container-padding: 2.5rem;
+  }
+}

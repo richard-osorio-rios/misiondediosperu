@@ -1,0 +1,473 @@
+/* =========================================================================
+   Misión de Dios Perú — Estilos por sección
+   Breakpoints: 375px (base), 768px (tablet), 1280px (desktop).
+   ========================================================================= */
+
+/* ---------- Hero (Swiper) ---------- */
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 32rem;
+  overflow: hidden;
+}
+
+.hero-swiper,
+.hero-swiper .swiper-wrapper,
+.hero-swiper .swiper-slide {
+  height: 100%;
+}
+
+.hero-slide {
+  position: relative;
+}
+
+.hero-slide__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-slide__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(18, 63, 112, .5) 0%, rgba(18, 63, 112, .65) 55%, rgba(18, 63, 112, .85) 100%);
+}
+
+.hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 1.25rem;
+  pointer-events: none;
+}
+
+.hero__content > * {
+  pointer-events: auto;
+}
+
+.hero__eyebrow {
+  color: #fff;
+  opacity: .92;
+}
+
+.hero__title {
+  color: #fff;
+  font-size: clamp(1.9rem, 6vw, 3.4rem);
+  max-width: 22ch;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .3);
+  margin-bottom: 1.25rem;
+}
+
+.hero__lead {
+  color: color-mix(in srgb, #fff 92%, transparent);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  max-width: 46ch;
+  margin: 0 auto 2rem;
+  line-height: 1.7;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.hero-swiper .swiper-button-prev,
+.hero-swiper .swiper-button-next {
+  color: #fff;
+  background: color-mix(in srgb, var(--color-primario-oscuro) 45%, transparent);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  backdrop-filter: blur(3px);
+}
+
+.hero-swiper .swiper-button-prev::after,
+.hero-swiper .swiper-button-next::after {
+  font-size: 1.1rem;
+  font-weight: 900;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+  background: #fff;
+  opacity: .6;
+  width: .55rem;
+  height: .55rem;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+  background: var(--color-acento);
+}
+
+@media (max-width: 767px) {
+  .hero-swiper .swiper-button-prev,
+  .hero-swiper .swiper-button-next {
+    display: none;
+  }
+}
+
+/* ---------- Quiénes somos ---------- */
+
+.quienes-somos__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.quienes-somos__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.quienes-somos__info-item {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  font-weight: 700;
+  color: var(--color-primario-oscuro);
+}
+
+.quienes-somos__info-item i {
+  color: var(--color-acento-oscuro);
+  font-size: 1.3rem;
+}
+
+@media (min-width: 768px) {
+  .quienes-somos__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
+  }
+}
+
+/* ---------- Qué hacemos ---------- */
+
+.que-hacemos__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .que-hacemos__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- Cómo ayudamos a un joven (proceso) ---------- */
+
+.proceso__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+  counter-reset: paso;
+}
+
+@media (min-width: 768px) {
+  .proceso__grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.proceso__paso {
+  position: relative;
+  text-align: center;
+  padding: 2rem 1.25rem;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.proceso__numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--color-primario);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin: 0 auto 1rem;
+}
+
+.proceso__icon {
+  font-size: 1.75rem;
+  color: var(--color-acento-oscuro);
+  margin-bottom: .75rem;
+}
+
+.proceso__title {
+  font-size: 1.05rem;
+  margin-bottom: .5rem;
+}
+
+.proceso__text {
+  font-size: .9rem;
+  color: var(--color-texto-muted);
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  .proceso__paso:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 3.25rem;
+    left: 100%;
+    width: 1.5rem;
+    height: 2px;
+    background: var(--color-borde);
+  }
+}
+
+/* ---------- Nuestro impacto ---------- */
+
+.impacto {
+  background: var(--color-primario-oscuro);
+  color: #fff;
+}
+
+.impacto .section-eyebrow {
+  color: var(--color-acento);
+}
+
+.impacto .section-heading {
+  color: #fff;
+}
+
+.impacto .section-lead {
+  color: color-mix(in srgb, #fff 85%, transparent);
+}
+
+.impacto__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .impacto__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.impacto__card {
+  text-align: center;
+  background: color-mix(in srgb, #fff 6%, transparent);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 1.25rem;
+}
+
+.impacto__valor {
+  display: block;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  font-weight: 800;
+  color: var(--color-acento);
+  margin-bottom: .4rem;
+}
+
+.impacto__valor .confirmar {
+  background: color-mix(in srgb, var(--color-acento) 20%, transparent);
+  color: var(--color-acento);
+  font-size: .5em;
+  vertical-align: middle;
+}
+
+.impacto__label {
+  font-size: .85rem;
+  font-weight: 600;
+  color: color-mix(in srgb, #fff 85%, transparent);
+}
+
+/* ---------- YouTube ---------- */
+
+.youtube__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .youtube__grid {
+    grid-template-columns: 1.1fr .9fr;
+  }
+}
+
+.youtube__frame-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--color-fondo-alterno);
+}
+
+.youtube__frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.youtube__frame-wrap--placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.youtube__frame-wrap--placeholder i {
+  font-size: 2.5rem;
+  color: var(--color-borde);
+}
+
+.youtube__lead {
+  margin-bottom: 0;
+}
+
+.youtube__channel-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--color-fondo-alterno);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.youtube__channel-card .btn {
+  margin-top: .75rem;
+}
+
+/* ---------- Patrocinar ---------- */
+
+.patrocinar__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .patrocinar__grid {
+    grid-template-columns: .9fr 1.1fr;
+  }
+}
+
+.patrocinar__razones {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.patrocinar__razon {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.patrocinar-form {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.patrocinar-form__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 560px) {
+  .patrocinar-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.patrocinar-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.patrocinar-form__submit {
+  width: 100%;
+  margin-top: .5rem;
+}
+
+/* ---------- Contacto ---------- */
+
+.contacto__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .contacto__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.contacto__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+}
+
+.contacto__card a {
+  color: var(--color-primario);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contacto__card a:hover {
+  text-decoration: underline;
+}
+
+.contacto__mapa {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .contacto__mapa {
+    height: 380px;
+  }
+}

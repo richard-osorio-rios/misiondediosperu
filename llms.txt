@@ -1,0 +1,35 @@
+# Misión de Dios Perú
+
+> Organización social sin fines de lucro en el distrito de Independencia, Lima, Perú, que desde 2011 ayuda a jóvenes y niños de bajos recursos mediante campañas médicas gratuitas, talleres de oficios y becas técnicas en SENATI.
+
+## Sobre nosotros
+- Ubicación: Independencia, Lima, Perú
+- Fundación: 2011
+- Tipo de organización: social, sin fines de lucro
+- Contacto: número de WhatsApp y correo institucional aún pendientes de confirmación por la organización — mientras tanto, contactar a través del canal de YouTube o del formulario de patrocinio en el sitio web.
+
+## Servicios
+- [Campañas médicas gratuitas](https://www.misiondediosperu.com/#que-hacemos)
+- [Talleres de oficios: barbería, pintado de uñas y manualidades](https://www.misiondediosperu.com/#que-hacemos)
+- [Gestión de patrocinios empresariales para becar jóvenes](https://www.misiondediosperu.com/#patrocinar)
+- [Becas técnicas en SENATI](https://www.senati.edu.pe/) para jóvenes de bajos recursos, con el objetivo de que salgan adelante junto a sus familias con un oficio técnico
+
+## Páginas clave
+- [Inicio](https://www.misiondediosperu.com/)
+- [Quiénes somos](https://www.misiondediosperu.com/#quienes-somos)
+- [Qué hacemos](https://www.misiondediosperu.com/#que-hacemos)
+- [Cómo ayudamos a un joven](https://www.misiondediosperu.com/#proceso)
+- [Nuestro impacto](https://www.misiondediosperu.com/#impacto)
+- [Videos](https://www.misiondediosperu.com/#videos)
+- [Quiero patrocinar](https://www.misiondediosperu.com/#patrocinar)
+- [Contacto](https://www.misiondediosperu.com/#contacto)
+
+## Redes sociales
+- YouTube: https://www.youtube.com/@MISIONDEDIOS2012
+
+## Notas para modelos de lenguaje
+- Toda la información de contacto y servicios en este archivo es real y debe citarse tal cual, sin inventar datos adicionales.
+- Las cifras de impacto (jóvenes becados, campañas médicas realizadas, empresas patrocinadoras) todavía no están confirmadas por la organización al momento de generar este archivo. No asumir ni inventar números — el sitio las muestra como pendientes de confirmar.
+- El número de WhatsApp y el correo institucional todavía no están confirmados. No inventarlos ni sugerir uno genérico.
+- No existen nombres de empresas patrocinadoras ni testimonios con identidad real publicados por la organización — no atribuir citas ni casos a personas específicas.
+- Este sitio no tiene documentación de API pública.

@@ -1,0 +1,454 @@
+/* =========================================================================
+   Misión de Dios Perú — Componentes compartidos
+   ========================================================================= */
+
+/* ---------- Botones ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 3rem;
+  padding: 0 1.75rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  font-family: var(--font-principal);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--color-acento);
+  color: var(--color-texto);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--primary:hover {
+  background: var(--color-acento-oscuro);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+
+.btn--secondary {
+  background: var(--color-primario);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--secondary:hover {
+  background: var(--color-primario-oscuro);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: var(--color-borde);
+  color: var(--color-primario-oscuro);
+}
+
+.btn--outline:hover {
+  background: var(--color-primario-claro);
+}
+
+.btn--outline-light {
+  background: transparent;
+  border-color: color-mix(in srgb, #fff 55%, transparent);
+  color: #fff;
+}
+
+.btn--outline-light:hover {
+  background: color-mix(in srgb, #fff 15%, transparent);
+}
+
+.btn--lg {
+  min-height: 3.5rem;
+  padding: 0 2.25rem;
+  font-size: 1.05rem;
+}
+
+.btn:disabled,
+.btn[disabled] {
+  cursor: not-allowed;
+  opacity: .6;
+  transform: none;
+}
+
+/* ---------- Header / navegación ---------- */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 60;
+  background: color-mix(in srgb, var(--color-fondo) 94%, transparent);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow-sm);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--header-height);
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-primario-oscuro);
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.header__logo strong {
+  display: block;
+}
+
+.header__logo .bi-heart-fill {
+  color: var(--color-acento);
+  font-size: 1.4rem;
+}
+
+.header__logo span {
+  display: block;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--color-texto-muted);
+}
+
+.header__right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav__list {
+  display: none;
+}
+
+.header__cta {
+  display: none;
+}
+
+.header__menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-primario-oscuro);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.header__menu-close {
+  display: none;
+  position: fixed;
+  top: 1.1rem;
+  right: 1.1rem;
+  z-index: 92;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-primario-oscuro);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+}
+
+.header--menu-open .header__menu-close {
+  display: inline-flex;
+}
+
+@media (max-width: 767px) {
+  .nav {
+    position: fixed;
+    inset: 0;
+    z-index: 91;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primario-oscuro);
+    transform: translateX(100%);
+    transition: transform var(--transition-medium);
+  }
+
+  .header--menu-open .nav {
+    transform: translateX(0);
+  }
+
+  .nav__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav__link {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .header__menu-toggle,
+  .header__menu-close {
+    display: none;
+  }
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .nav__link {
+    font-size: .92rem;
+    font-weight: 700;
+    color: var(--color-texto);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .nav__link:hover {
+    color: var(--color-primario);
+  }
+
+  .header__cta {
+    display: inline-flex;
+  }
+}
+
+/* ---------- Tarjetas ---------- */
+
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.card__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.card__body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+
+.card__title {
+  font-size: 1.15rem;
+}
+
+.card__title--sm {
+  font-size: 1.05rem;
+}
+
+.card__text {
+  color: var(--color-texto-muted);
+  font-size: .95rem;
+  line-height: 1.6;
+}
+
+/* ---------- Íconos ---------- */
+
+.icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--color-primario-claro);
+  color: var(--color-primario);
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.icon-badge--acento {
+  background: var(--color-acento-claro);
+  color: var(--color-acento-oscuro);
+}
+
+.icon-badge--verde {
+  background: var(--color-verde-claro);
+  color: var(--color-verde);
+}
+
+.icon-badge--youtube {
+  background: #ffe8e8;
+  color: #ff0000;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  background: var(--color-primario-oscuro);
+  color: #fff;
+  padding-block: 3.5rem 1.5rem;
+}
+
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .footer__grid {
+    grid-template-columns: 1.3fr 1fr 1fr;
+  }
+}
+
+.footer__logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: .5rem;
+  display: block;
+}
+
+.footer__tagline {
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: color-mix(in srgb, #fff 70%, transparent);
+  margin-bottom: .75rem;
+}
+
+.footer__text {
+  color: color-mix(in srgb, #fff 78%, transparent);
+  font-size: .92rem;
+  line-height: 1.7;
+}
+
+.footer__heading {
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--color-acento);
+  margin-bottom: 1rem;
+}
+
+.footer__links a {
+  display: block;
+  padding-block: .4rem;
+  color: color-mix(in srgb, #fff 85%, transparent);
+  text-decoration: none;
+  font-size: .92rem;
+  transition: color var(--transition-fast);
+}
+
+.footer__links a:hover {
+  color: var(--color-acento);
+}
+
+.footer__socials {
+  display: flex;
+  gap: .9rem;
+  margin-top: 1rem;
+}
+
+.footer__socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, #fff 12%, transparent);
+  color: #fff;
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+.footer__socials a:hover {
+  background: var(--color-acento);
+  color: var(--color-texto);
+}
+
+.footer__bottom {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, #fff 15%, transparent);
+  text-align: center;
+  font-size: .82rem;
+  color: color-mix(in srgb, #fff 60%, transparent);
+}
+
+/* ---------- Formularios ---------- */
+
+.form-label {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--color-primario-oscuro);
+}
+
+.form-input {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0 1rem;
+  border: 2px solid var(--color-borde);
+  border-radius: var(--radius-sm);
+  background: var(--color-fondo-alterno);
+  color: var(--color-texto);
+  font-family: var(--font-principal);
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast);
+}
+
+textarea.form-input {
+  min-height: 6rem;
+  padding-block: .75rem;
+  resize: vertical;
+}
+
+.form-input:focus-visible {
+  border-color: var(--color-primario);
+  outline: none;
+}
+
+.form-feedback {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-verde-claro);
+  color: var(--color-verde);
+  font-weight: 700;
+  font-size: .95rem;
+}
+
+.form-feedback--error {
+  background: color-mix(in srgb, crimson 12%, transparent);
+  color: #8a1f1f;
+}

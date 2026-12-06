@@ -1,0 +1,77 @@
+# robots.txt — Misión de Dios Perú
+#
+# Nota técnica: robots.txt es un estándar de cumplimiento VOLUNTARIO.
+# OpenAI, Anthropic y Google publican y respetan sus directivas de scraping;
+# Bytespider y algunos crawlers de Perplexity no declarados tienen
+# antecedentes de incumplimiento. Si en el futuro se detecta abuso de ancho
+# de banda por un bot específico, la única defensa real es un bloqueo a
+# nivel de servidor/WAF, no solo este archivo.
+#
+# Estrategia elegida para este sitio: permitir tanto a los bots de
+# entrenamiento como a los de recuperación/citación en vivo — el objetivo
+# es máxima visibilidad para una ONG que busca patrocinadores.
+
+User-agent: *
+Allow: /
+
+# Buscadores tradicionales
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Bots de IA — recuperación en vivo / citación (GEO/AEO)
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Bots de IA — entrenamiento de modelos
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
+Sitemap: https://www.misiondediosperu.com/sitemap.xml
