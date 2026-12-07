@@ -1,16 +1,46 @@
-// Formulario de patrocinio: valida los campos en el navegador, pero
-// TODAVÍA NO envía el mensaje a ningún lado — no hay backend de correo
-// conectado. Por honestidad con quien lo llena (probablemente una empresa
-// evaluando patrocinar), no se simula un "mensaje enviado" falso.
+// Formulario de patrocinio → WhatsApp (opción gratuita: enlace wa.me).
 //
-// TODO: conectar a un servicio de envío de correos (ej. Formspree, EmailJS
-// o un backend propio) y reemplazar el bloque de abajo por el envío real.
+// Al enviar, se arma un mensaje con los datos del formulario y se abre
+// WhatsApp con ese texto ya escrito en el chat de la ONG. La persona solo
+// pulsa "Enviar" en WhatsApp: NO es un envío automático (eso requeriría la
+// API de pago de WhatsApp Business y un servidor).
+//
+// Si el número aún no está configurado en js/config.js, no se simula un
+// envío: se avisa con honestidad que el formulario todavía no está activo.
+import { whatsappConfigurado, whatsappUrl } from '../config.js';
+
+const armarMensaje = ({ nombre, empresa, correo, mensaje }) =>
+  [
+    'Hola, Misión de Dios Perú. Quiero ayudar / patrocinar a un joven.',
+    '',
+    `Nombre: ${nombre.trim()}`,
+    `Empresa: ${empresa.trim()}`,
+    `Correo: ${correo.trim()}`,
+    '',
+    'Mensaje:',
+    mensaje.trim(),
+  ].join('\n');
+
 const patrocinarForm = () => {
   const form = document.getElementById('formPatrocinar');
   if (!form) return;
 
   const feedback = document.getElementById('patrocinarFeedback');
   const submitButton = form.querySelector('button[type="submit"]');
+  const aviso = document.getElementById('patrocinarAvisoWhatsapp');
+  const activo = whatsappConfigurado();
+
+  if (activo) {
+    // Botón y aviso de privacidad (Ley 29733): se informa que los datos
+    // viajan a través de WhatsApp antes de que la persona envíe.
+    submitButton.innerHTML = '<i class="bi bi-whatsapp" aria-hidden="true"></i> Enviar por WhatsApp';
+    if (aviso) aviso.hidden = false;
+  }
+
+  const mostrar = (...nodos) => {
+    feedback.replaceChildren(...nodos);
+    feedback.classList.remove('d-none', 'form-feedback--error');
+  };
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -20,23 +50,39 @@ const patrocinarForm = () => {
       return;
     }
 
-    const data = Object.fromEntries(new FormData(form).entries());
+    if (!activo) {
+      mostrar(
+        'Por ahora este formulario todavía no envía mensajes automáticamente. ' +
+        'Mientras lo habilitamos, escríbenos a través de nuestro canal de ' +
+        'YouTube @MISIONDEDIOS2012 — con gusto te respondemos.'
+      );
+      return;
+    }
 
-    // TODO: reemplazar este bloque por el envío real (fetch a Formspree /
-    // EmailJS / backend propio) cuando esté disponible. Mientras tanto,
-    // dejamos los datos en consola para quien revise el sitio en desarrollo.
-    console.info('Formulario de patrocinio (aún no se envía a ningún servidor):', data);
+    const datos = Object.fromEntries(new FormData(form).entries());
+    const url = whatsappUrl(armarMensaje(datos));
 
-    feedback.textContent =
-      'Por ahora este formulario todavía no envía correos automáticamente. ' +
-      'Mientras lo conectamos, copia estos datos y escríbenos directamente ' +
-      'por WhatsApp o correo (ver sección de Contacto) — con gusto te respondemos.';
-    feedback.classList.remove('d-none', 'form-feedback--error');
+    // Se abre dentro del evento submit (gesto del usuario) para que el
+    // navegador no lo bloquee. Si aun así lo bloquea, se navega a WhatsApp
+    // en la misma pestaña.
+    const ventana = window.open(url, '_blank');
+    if (ventana) ventana.opener = null;
+    else window.location.href = url;
 
-    submitButton.disabled = true;
-    setTimeout(() => {
-      submitButton.disabled = false;
-    }, 800);
+    // Enlace de respaldo por si WhatsApp no se abrió (construido con DOM,
+    // sin innerHTML, porque la URL contiene lo que escribió el usuario).
+    const enlace = document.createElement('a');
+    enlace.href = url;
+    enlace.target = '_blank';
+    enlace.rel = 'noopener noreferrer';
+    enlace.textContent = 'ábrelo aquí';
+
+    mostrar(
+      'Se abrió WhatsApp con tu mensaje ya escrito: solo falta que pulses ' +
+      '"Enviar" en el chat. Si no se abrió, ',
+      enlace,
+      '.'
+    );
   });
 };
 

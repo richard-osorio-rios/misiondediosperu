@@ -114,6 +114,45 @@
   }
 }
 
+/* Botón de pausa del autoplay (WCAG 2.2.2). Se muestra desde JS solo si
+   el autoplay está activo (no con prefers-reduced-motion). */
+.hero-swiper__pause {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid color-mix(in srgb, #fff 55%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-primario-oscuro) 60%, transparent);
+  color: #fff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+}
+
+.hero-swiper__pause[hidden] {
+  display: none;
+}
+
+.hero-swiper__pause:hover {
+  background: var(--color-primario-oscuro);
+}
+
+/* Si Swiper no carga (CDN caído o bloqueado): solo la primera foto y sin
+   controles que no harían nada. */
+.hero-swiper--fallback .swiper-slide:not(:first-child),
+.hero-swiper--fallback .swiper-button-prev,
+.hero-swiper--fallback .swiper-button-next,
+.hero-swiper--fallback .swiper-pagination,
+.hero-swiper--fallback .hero-swiper__pause {
+  display: none;
+}
+
 /* ---------- Quiénes somos ---------- */
 
 .quienes-somos__grid {
@@ -420,6 +459,26 @@
 .patrocinar-form__submit {
   width: 100%;
   margin-top: .5rem;
+}
+
+.patrocinar-form__aviso {
+  font-size: .85rem;
+  line-height: 1.55;
+  color: var(--color-texto-muted);
+}
+
+.patrocinar-form__aviso[hidden] {
+  display: none;
+}
+
+.patrocinar-form__aviso .bi {
+  color: var(--color-primario);
+  margin-right: .25rem;
+}
+
+.form-feedback a {
+  color: inherit;
+  text-decoration: underline;
 }
 
 /* ---------- Contacto ---------- */

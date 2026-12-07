@@ -34,6 +34,15 @@
   <link rel="stylesheet" href="./css/components.css" />
   <link rel="stylesheet" href="./css/sections.css" />
 
+  <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://googletagmanager.com;
+})(window,document,'script','dataLayer','GTM-M4WXFF25');</script>
+<!-- End Google Tag Manager -->
+
+
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -138,7 +147,7 @@
           "name": "¿Cómo puede una empresa patrocinar a un joven?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Las empresas interesadas en patrocinar a un joven pueden completar el formulario de contacto en la sección 'Quiero ayudar' del sitio web de Misión de Dios Perú, indicando el nombre de la empresa, correo y un mensaje."
+            "text": "El formulario de patrocinio del sitio web de Misión de Dios Perú está en proceso de habilitación. Mientras tanto, las empresas interesadas en patrocinar a un joven pueden comunicarse con la organización a través de su canal de YouTube @MISIONDEDIOS2012."
           }
         }
       ]
@@ -146,6 +155,13 @@
   </script>
 </head>
 <body>
+
+
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://googletagmanager.com"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 
   <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
 
@@ -190,33 +206,31 @@
 
     <!-- ================= 1. HERO ================= -->
     <section class="hero" id="inicio">
-      <h1 class="sr-visually-hidden">Misión de Dios Perú — ONG en Independencia, Lima</h1>
-
       <div class="swiper hero-swiper" role="region" aria-label="Actividades de Misión de Dios Perú">
         <div class="swiper-wrapper">
 
           <div class="swiper-slide hero-slide">
-            <img class="hero-slide__img" src="./assets/img/hero/hero-01.jpg" alt="Manos unidas representando comunidad y apoyo mutuo" width="1920" height="1555" loading="eager" fetchpriority="high" decoding="async" />
+            <img class="hero-slide__img" src="./assets/img/hero/hero-01.webp" alt="Manos unidas representando comunidad y apoyo mutuo" width="1920" height="1555" loading="eager" fetchpriority="high" decoding="async" />
             <div class="hero-slide__overlay"></div>
           </div>
 
           <div class="swiper-slide hero-slide">
-            <img class="hero-slide__img" src="./assets/img/hero/hero-02.jpg" alt="Voluntarios apoyando a la comunidad" width="1920" height="1280" loading="lazy" decoding="async" />
+            <img class="hero-slide__img" src="./assets/img/hero/hero-02.webp" alt="Voluntarios apoyando a la comunidad" width="1920" height="1280" loading="lazy" decoding="async" />
             <div class="hero-slide__overlay"></div>
           </div>
 
           <div class="swiper-slide hero-slide">
-            <img class="hero-slide__img" src="./assets/img/hero/hero-03.jpg" alt="Taller de barbería, uno de los oficios que se enseñan" width="1920" height="2880" loading="lazy" decoding="async" />
+            <img class="hero-slide__img" src="./assets/img/hero/hero-03.webp" alt="Taller de barbería, uno de los oficios que se enseñan" width="1920" height="1440" loading="lazy" decoding="async" />
             <div class="hero-slide__overlay"></div>
           </div>
 
           <div class="swiper-slide hero-slide">
-            <img class="hero-slide__img" src="./assets/img/hero/hero-04.jpg" alt="Técnico capacitado trabajando en un panel eléctrico" width="1920" height="1440" loading="lazy" decoding="async" />
+            <img class="hero-slide__img" src="./assets/img/hero/hero-04.webp" alt="Técnico capacitado trabajando en un panel eléctrico" width="1920" height="1440" loading="lazy" decoding="async" />
             <div class="hero-slide__overlay"></div>
           </div>
 
           <div class="swiper-slide hero-slide">
-            <img class="hero-slide__img" src="./assets/img/hero/hero-05.jpg" alt="Manos trabajando en un taller de manualidades" width="1920" height="1280" loading="lazy" decoding="async" />
+            <img class="hero-slide__img" src="./assets/img/hero/hero-05.webp" alt="Manos trabajando en un taller de manualidades" width="1920" height="1280" loading="lazy" decoding="async" />
             <div class="hero-slide__overlay"></div>
           </div>
 
@@ -225,11 +239,17 @@
         <button type="button" class="swiper-button-prev hero-swiper__prev" aria-label="Diapositiva anterior"></button>
         <button type="button" class="swiper-button-next hero-swiper__next" aria-label="Siguiente diapositiva"></button>
         <div class="swiper-pagination hero-swiper__pagination"></div>
+
+        <!-- Oculto por defecto: HeroSlider.js lo muestra solo si hay autoplay. -->
+        <button type="button" class="hero-swiper__pause" hidden>
+          <i class="bi bi-pause-fill" aria-hidden="true"></i>
+          <span class="sr-visually-hidden">Pausar carrusel</span>
+        </button>
       </div>
 
       <div class="hero__content">
         <p class="section-eyebrow hero__eyebrow">Misión de Dios Perú · Independencia, Lima</p>
-        <h2 class="hero__title">Ayudando a que más jóvenes de Independencia tengan un futuro técnico</h2>
+        <h1 class="hero__title">Ayudando a que más jóvenes de Independencia tengan un futuro técnico</h1>
         <p class="hero__lead">
           Desde 2011 acompañamos a niños y jóvenes de bajos recursos con
           campañas médicas, talleres de oficios y becas técnicas en SENATI.
@@ -274,7 +294,7 @@
         </div>
 
         <div class="card">
-          <img class="card__img" src="./assets/img/comunidad/quienes-somos.jpg" alt="Manos mostrando trabajo manual, símbolo de las capacidades que impulsamos" loading="lazy" decoding="async" />
+          <img class="card__img" src="./assets/img/comunidad/quienes-somos.webp" alt="Manos mostrando trabajo manual, símbolo de las capacidades que impulsamos" width="1200" height="800" loading="lazy" decoding="async" />
         </div>
       </div>
     </section>
@@ -288,7 +308,7 @@
 
         <div class="que-hacemos__grid">
           <article class="card">
-            <img class="card__img" src="./assets/img/medicas/campanas-medicas.jpg" alt="Atención médica gratuita para la comunidad" loading="lazy" decoding="async" />
+            <img class="card__img" src="./assets/img/medicas/campanas-medicas.webp" alt="Atención médica gratuita para la comunidad" width="1200" height="800" loading="lazy" decoding="async" />
             <div class="card__body">
               <span class="icon-badge icon-badge--verde"><i class="bi bi-heart-pulse" aria-hidden="true"></i></span>
               <h3 class="card__title">Campañas médicas</h3>
@@ -301,7 +321,7 @@
           </article>
 
           <article class="card">
-            <img class="card__img" src="./assets/img/talleres/talleres-oficios.jpg" alt="Taller de oficios: barbería, pintado de uñas y manualidades" loading="lazy" decoding="async" />
+            <img class="card__img" src="./assets/img/talleres/talleres-oficios.webp" alt="Taller de oficios: barbería, pintado de uñas y manualidades" width="1200" height="900" loading="lazy" decoding="async" />
             <div class="card__body">
               <span class="icon-badge icon-badge--acento"><i class="bi bi-scissors" aria-hidden="true"></i></span>
               <h3 class="card__title">Talleres de oficios</h3>
@@ -314,7 +334,8 @@
           </article>
 
           <article class="card">
-            <img class="card__img" src="./assets/img/talleres/becas-senati.jpg" alt="Formación técnica en SENATI gracias a patrocinio empresarial" loading="lazy" decoding="async" />
+            <!-- Antes era talleres/becas-senati.jpg, un duplicado exacto de hero-04: se usa un solo archivo. -->
+            <img class="card__img" src="./assets/img/hero/hero-04.webp" alt="Formación técnica en SENATI gracias a patrocinio empresarial" width="1920" height="1440" loading="lazy" decoding="async" />
             <div class="card__body">
               <span class="icon-badge"><i class="bi bi-mortarboard" aria-hidden="true"></i></span>
               <h3 class="card__title">Becas técnicas en SENATI</h3>
@@ -478,7 +499,10 @@
             </div>
           </div>
 
-          <form id="formPatrocinar" class="patrocinar-form" novalidate>
+          <!-- method="post": si el JavaScript no carga, el envío nativo NO pone
+               nombre, correo y mensaje en la URL (historial y logs del hosting).
+               TODO: apuntar action al servicio de envío cuando exista. -->
+          <form id="formPatrocinar" class="patrocinar-form" method="post" action="#patrocinar" novalidate>
             <div class="patrocinar-form__row">
               <div class="patrocinar-form__field">
                 <label class="form-label" for="nombre">Nombre completo</label>
@@ -503,6 +527,15 @@
             <button type="submit" class="btn btn--primary btn--lg patrocinar-form__submit">
               <i class="bi bi-send" aria-hidden="true"></i> Enviar mensaje
             </button>
+            <!-- Aviso de privacidad (Ley 29733). Se muestra desde JS solo cuando
+                 el número de WhatsApp está configurado en js/config.js. -->
+            <p class="patrocinar-form__aviso" id="patrocinarAvisoWhatsapp" hidden>
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              Al enviar se abrirá WhatsApp con tu mensaje ya escrito; solo
+              tendrás que pulsar <strong>Enviar</strong>. Tus datos viajan a
+              través de WhatsApp (Meta) hasta Misión de Dios Perú y se usan
+              únicamente para responder a tu solicitud de patrocinio.
+            </p>
             <p class="form-feedback d-none" id="patrocinarFeedback" role="status"></p>
           </form>
         </div>
@@ -521,7 +554,9 @@
             <span class="icon-badge"><i class="bi bi-whatsapp" aria-hidden="true"></i></span>
             <div>
               <h3 class="card__title card__title--sm">WhatsApp</h3>
-              <p class="card__text"><span class="confirmar">CONFIRMAR: número de WhatsApp institucional</span></p>
+              <!-- js/main.js reemplaza este aviso por el enlace al chat cuando
+                   WHATSAPP_NUMERO está configurado en js/config.js. -->
+              <p class="card__text" id="contactoWhatsapp"><span class="confirmar">CONFIRMAR: número de WhatsApp institucional</span></p>
             </div>
           </div>
 

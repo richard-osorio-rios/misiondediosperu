@@ -89,9 +89,20 @@
   left: 0;
   width: 100%;
   z-index: 60;
+  box-shadow: var(--shadow-sm);
+}
+
+/* El fondo translúcido y el desenfoque van en un pseudo-elemento y NO en
+   .header: un backdrop-filter en .header convierte al header en el
+   "containing block" de sus hijos position:fixed, y el menú móvil
+   (inset:0) quedaba del alto del header en vez de ocupar la pantalla. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: color-mix(in srgb, var(--color-fondo) 94%, transparent);
   backdrop-filter: blur(6px);
-  box-shadow: var(--shadow-sm);
 }
 
 .header__inner {
@@ -191,11 +202,17 @@
     justify-content: center;
     background: var(--color-primario-oscuro);
     transform: translateX(100%);
-    transition: transform var(--transition-medium);
+    /* visibility:hidden saca los enlaces del orden de tabulación y del
+       lector de pantalla mientras el menú está cerrado. Se aplica al
+       final de la animación de cierre (retraso = duración). */
+    visibility: hidden;
+    transition: transform var(--transition-medium), visibility 0s linear .35s;
   }
 
   .header--menu-open .nav {
     transform: translateX(0);
+    visibility: visible;
+    transition: transform var(--transition-medium), visibility 0s;
   }
 
   .nav__list {

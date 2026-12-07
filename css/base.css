@@ -8,6 +8,13 @@
 
 html {
   scroll-behavior: smooth;
+  /* El header es fijo: sin esto, al ir a #seccion el título queda debajo. */
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+/* Menú móvil abierto: bloquea el scroll del fondo. */
+html.menu-abierto {
+  overflow: hidden;
 }
 
 body {
@@ -22,6 +29,9 @@ body {
 
 img {
   max-width: 100%;
+  /* Con width/height en el HTML (evitan saltos de diseño al cargar),
+     height:auto mantiene la proporción cuando el CSS cambia el ancho. */
+  height: auto;
   display: block;
 }
 
@@ -158,5 +168,8 @@ p {
   color: var(--color-acento-oscuro);
   font-size: .82em;
   font-weight: 700;
-  white-space: nowrap;
+  /* Puede partirse en varias líneas: con nowrap los textos largos
+     se salían de la pantalla en móviles de 375px. */
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
