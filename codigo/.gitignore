@@ -1,0 +1,30 @@
+# Raíz del monorepo (F0.3). Cada subproyecto puede tener su propio .gitignore más específico.
+
+# --- Secretos: nunca al repositorio (A02) ---
+.env
+.env.*
+!.env.example
+deploy/secrets/*
+!deploy/secrets/README.md
+*.pfx
+*.key
+*.pem
+
+# --- .NET ---
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# --- Node / Next.js ---
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+npm-debug.log*
+
+# --- Sistema operativo y editores ---
+Thumbs.db
+.DS_Store
+.idea/

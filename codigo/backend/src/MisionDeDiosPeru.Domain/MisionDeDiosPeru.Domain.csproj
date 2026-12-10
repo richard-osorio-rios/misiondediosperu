@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- CAPA DE DOMINIO (centro de la Clean Architecture).
+       Entidades, value objects y reglas de negocio.
+       Solo conoce Shared: ni ASP.NET, ni Npgsql, ni DI. -->
+  <PropertyGroup>
+    <RootNamespace>MisionDeDiosPeru.Domain</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MisionDeDiosPeru.Shared\MisionDeDiosPeru.Shared.csproj" />
+  </ItemGroup>
+
+</Project>

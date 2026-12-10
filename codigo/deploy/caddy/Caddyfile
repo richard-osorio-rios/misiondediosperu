@@ -1,0 +1,11 @@
+# Esqueleto (F0.8). En F2.17 se reemplaza "respond" por reverse_proxy web:3000;
+# en F3.9 se agrega el dominio (HTTPS automático) y en F10.2/F10.3 las cabeceras y la CSP.
+:80 {
+	header {
+		-Server
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	respond "Misión de Dios Perú: en construcción" 200
+}

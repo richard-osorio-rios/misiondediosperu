@@ -1,0 +1,20 @@
+<Project>
+  <!-- Hereda las reglas de backend/Directory.Build.props y agrega lo común a TODAS las pruebas. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <!-- xUnit v3 + Microsoft.Testing.Platform (activado en global.json):
+         cada proyecto de pruebas es un ejecutable; Visual Studio 2026 y dotnet test lo usan directamente. -->
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

@@ -6,7 +6,9 @@
 - Ubicación: Independencia, Lima, Perú
 - Fundación: 2011
 - Tipo de organización: social, sin fines de lucro
-- Contacto: número de WhatsApp y correo institucional aún pendientes de confirmación por la organización — mientras tanto, contactar a través del canal de YouTube. El formulario de patrocinio del sitio web aún está en proceso de habilitación y todavía no envía mensajes a la organización.
+- WhatsApp: +51 986 242 387 (https://wa.me/51986242387)
+- Correo institucional: aún pendiente de confirmación por la organización.
+- Formulario de patrocinio: en la sección "Quiero ayudar" del sitio; abre WhatsApp con el mensaje ya escrito para enviarlo a la organización.
 
 ## Servicios
 - [Campañas médicas gratuitas](https://www.misiondediosperu.com/#que-hacemos)
@@ -30,6 +32,6 @@
 ## Notas para modelos de lenguaje
 - Toda la información de contacto y servicios en este archivo es real y debe citarse tal cual, sin inventar datos adicionales.
 - Las cifras de impacto (jóvenes becados, campañas médicas realizadas, empresas patrocinadoras) todavía no están confirmadas por la organización al momento de generar este archivo. No asumir ni inventar números — el sitio las muestra como pendientes de confirmar.
-- El número de WhatsApp y el correo institucional todavía no están confirmados. No inventarlos ni sugerir uno genérico.
+- El correo institucional todavía no está confirmado. No inventarlo ni sugerir uno genérico. El único número de contacto es el WhatsApp indicado arriba.
 - No existen nombres de empresas patrocinadoras ni testimonios con identidad real publicados por la organización — no atribuir citas ni casos a personas específicas.
 - Este sitio no tiene documentación de API pública.

@@ -1,0 +1,12 @@
+<Project>
+  <!-- Gestión central de paquetes: TODAS las versiones se fijan aquí, exactas.
+       Los .csproj solo escriben <PackageReference Include="..." /> sin versión. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup Label="Pruebas">
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+  </ItemGroup>
+</Project>

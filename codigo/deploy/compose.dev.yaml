@@ -1,0 +1,20 @@
+# Solo desarrollo (F0.8): expone Postgres ÚNICAMENTE en 127.0.0.1 para la API que corre
+# en Visual Studio / dotnet watch. Nunca se usa en staging ni producción.
+#
+# Docker no publica puertos de un contenedor que solo está en redes "internal"
+# (la red "data" lo es), por eso se agrega una red puente "dev-host" solo aquí.
+# ⚠️ No verificado contra tu versión de Docker. Confírmalo con:
+#    Test-NetConnection localhost -Port 5432   → TcpTestSucceeded : True
+#
+# docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml up -d
+
+services:
+  postgres:
+    networks:
+      - data
+      - dev-host
+    ports:
+      - "127.0.0.1:5432:5432"
+
+networks:
+  dev-host: {}

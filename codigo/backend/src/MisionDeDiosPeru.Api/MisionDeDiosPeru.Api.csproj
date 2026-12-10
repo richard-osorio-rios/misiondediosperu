@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- CAPA DE PRESENTACIÓN: Minimal APIs. Solo traduce HTTP ⇄ casos de uso,
+       autentica, aplica rate limit y convierte Result en respuestas HTTP.
+       No contiene reglas de negocio ni SQL. -->
+  <PropertyGroup>
+    <RootNamespace>MisionDeDiosPeru.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MisionDeDiosPeru.Application\MisionDeDiosPeru.Application.csproj" />
+    <ProjectReference Include="..\MisionDeDiosPeru.Infrastructure\MisionDeDiosPeru.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -6,8 +6,10 @@
 //
 // Mientras esté vacío (''), el formulario y la tarjeta de contacto siguen
 // mostrando el aviso de "pendiente". Al completarlo se activan solos.
-// CONFIRMAR: número de WhatsApp institucional.
-export const WHATSAPP_NUMERO = '';
+// Número confirmado por el responsable del sitio (6/12/2026).
+// Si cambia, actualizar también: JSON-LD en index.html, tarjeta de
+// Contacto en index.html y llms.txt.
+export const WHATSAPP_NUMERO = '51986242387';
 
 // Valida el formato: 51 + 9 dígitos (Perú) o, en general, 10 a 15 dígitos.
 export const whatsappConfigurado = () => /^\d{10,15}$/.test(WHATSAPP_NUMERO);

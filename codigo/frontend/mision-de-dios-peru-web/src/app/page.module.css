@@ -1,0 +1,27 @@
+.inicio {
+  padding-block: var(--section-padding);
+}
+
+.eyebrow {
+  margin: 0 0 .5rem;
+  color: var(--color-acento-oscuro);
+  font-size: .85rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.titulo {
+  margin: 0 0 1rem;
+  color: var(--color-primario-oscuro);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.lead {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--color-texto-muted);
+  font-size: 1.15rem;
+}

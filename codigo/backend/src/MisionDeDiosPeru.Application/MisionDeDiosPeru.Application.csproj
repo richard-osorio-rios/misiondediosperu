@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- CAPA DE APLICACIÓN: casos de uso (CQRS), puertos (interfaces) y
+       autorización RBAC de cada caso de uso. Depende de Domain y Shared.
+       No conoce HTTP, ni PostgreSQL, ni servicios externos. -->
+  <PropertyGroup>
+    <RootNamespace>MisionDeDiosPeru.Application</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MisionDeDiosPeru.Domain\MisionDeDiosPeru.Domain.csproj" />
+    <ProjectReference Include="..\MisionDeDiosPeru.Shared\MisionDeDiosPeru.Shared.csproj" />
+  </ItemGroup>
+
+  <!-- Los handlers concretos son internal: MisionDeDiosPeru.Api NO puede referenciarlos
+       ni saltarse el decorador de autorización. Nunca agregar Api a esta lista
+       (MisionDeDiosPeru.ArchitectureTests lo verifica). -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="MisionDeDiosPeru.Application.UnitTests" />
+    <InternalsVisibleTo Include="MisionDeDiosPeru.ArchitectureTests" />
+  </ItemGroup>
+
+</Project>

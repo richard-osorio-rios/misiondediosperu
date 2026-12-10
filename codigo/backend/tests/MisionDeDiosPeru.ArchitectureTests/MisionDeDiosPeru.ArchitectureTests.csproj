@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>MisionDeDiosPeru.ArchitectureTests</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Referencia a la Api: las pruebas de registro usan la MISMA composición que Program.cs
+       (AddPresentation + AddApplication + AddInfrastructure), no una copia.
+       El contenedor DI llega con el framework de ASP.NET Core (vía Infrastructure y Api):
+       no se agrega el paquete Microsoft.Extensions.DependencyInjection (NU1510). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MisionDeDiosPeru.Shared\MisionDeDiosPeru.Shared.csproj" />
+    <ProjectReference Include="..\..\src\MisionDeDiosPeru.Domain\MisionDeDiosPeru.Domain.csproj" />
+    <ProjectReference Include="..\..\src\MisionDeDiosPeru.Application\MisionDeDiosPeru.Application.csproj" />
+    <ProjectReference Include="..\..\src\MisionDeDiosPeru.Infrastructure\MisionDeDiosPeru.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\MisionDeDiosPeru.Api\MisionDeDiosPeru.Api.csproj" />
+  </ItemGroup>
+
+</Project>

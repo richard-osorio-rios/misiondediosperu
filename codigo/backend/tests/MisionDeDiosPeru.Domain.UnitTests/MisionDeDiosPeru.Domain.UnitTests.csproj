@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>MisionDeDiosPeru.Domain.UnitTests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\MisionDeDiosPeru.Domain\MisionDeDiosPeru.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

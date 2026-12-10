@@ -1,0 +1,16 @@
+<Project>
+  <!-- Reglas comunes a TODOS los proyectos de la solución (src/* y tests/*).
+       MSBuild encuentra este archivo subiendo carpetas desde cada .csproj. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <Deterministic>true</Deterministic>
+
+    <!-- OWASP A03: restauraciones reproducibles. Genera packages.lock.json por proyecto;
+         en CI se restaura con locked mode para detectar cambios no esperados. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>

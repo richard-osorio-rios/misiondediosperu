@@ -1,0 +1,25 @@
+# Fines de línea normalizados (F0.3). En el repositorio todo es LF; Git convierte al hacer checkout según el tipo.
+* text=auto eol=lf
+
+# Scripts de Windows: CRLF obligatorio
+*.ps1  text eol=crlf
+*.psm1 text eol=crlf
+*.cmd  text eol=crlf
+*.bat  text eol=crlf
+
+# Visual Studio tolera LF, pero lo guarda en CRLF; se fija para evitar diffs fantasma
+*.sln  text eol=crlf
+
+# Binarios: sin conversión ni diff de texto
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.gif  binary
+*.ico  binary
+*.woff binary
+*.woff2 binary
+*.pdf  binary
+*.dll  binary
+*.exe  binary

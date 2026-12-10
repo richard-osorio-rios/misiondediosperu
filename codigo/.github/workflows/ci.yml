@@ -1,0 +1,116 @@
+# CI mínimo (F0.11): build y pruebas del backend y del frontend + búsqueda de secretos.
+# Rutas relativas a la RAÍZ del repositorio, después de mover el contenido de codigo/ a la raíz (plan 1.1, F0.3).
+# ⚠️ Versiones de las acciones (v5 / v2): verifícalas en GitHub Marketplace. Dependabot las mantiene al día.
+# A03: en F10.7 se fijan por SHA de commit.
+
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main, nextjs-dotnet]
+
+# Mínimo privilegio para el GITHUB_TOKEN (OWASP A01/A03).
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: backend (.NET 11)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false   # el token no queda en .git/config para los pasos siguientes
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: backend/global.json
+
+      # Locked mode: falla si packages.lock.json no coincide (restauración reproducible).
+      - name: Restaurar
+        run: dotnet restore MisionDeDiosPeru.sln --locked-mode
+
+      - name: Compilar
+        run: dotnet build MisionDeDiosPeru.sln --configuration Release --no-restore
+
+      - name: Pruebas (Microsoft.Testing.Platform)
+        run: dotnet test --solution MisionDeDiosPeru.sln --configuration Release --no-build
+
+      - name: Paquetes vulnerables
+        shell: bash
+        run: |
+          dotnet package list --project MisionDeDiosPeru.sln --vulnerable --include-transitive | tee vulnerables.txt
+          if grep -qiE "\b(High|Critical|Alta|Crítica)\b" vulnerables.txt; then
+            echo "::error::Hay paquetes con vulnerabilidades altas o críticas."
+            exit 1
+          fi
+
+  frontend:
+    name: frontend (Next.js)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend/mision-de-dios-peru-web
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: frontend/mision-de-dios-peru-web/.nvmrc
+          cache: npm
+          cache-dependency-path: frontend/mision-de-dios-peru-web/package-lock.json
+
+      # El runner es efímero: fijar npm aquí no afecta a ningún otro equipo.
+      # engines + engine-strict exigen npm 11.20.x.
+      - name: Fijar npm 11.20.0
+        run: npm install --global npm@11.20.0
+
+      - name: Instalar dependencias (exactas del lock)
+        run: npm ci
+
+      - name: Tipos
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+
+      - name: Auditoría de dependencias
+        run: npm audit --audit-level=high
+
+  secretos:
+    name: secretos (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # ⚠️ En eventos pull_request, gitleaks-action lista los commits del PR con la API de GitHub:
+    #    necesita pull-requests: read además de contents: read.
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # todo el historial: un secreto borrado sigue en commits anteriores
+          persist-credentials: false
+
+      # ⚠️ gitleaks-action v2 es gratuita en cuentas personales; en organizaciones pide GITLEAKS_LICENSE.
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: "false"   # con token de solo lectura no puede comentar el PR

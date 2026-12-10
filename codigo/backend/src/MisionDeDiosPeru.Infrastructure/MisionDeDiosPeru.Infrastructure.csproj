@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- CAPA DE INFRAESTRUCTURA: implementa los puertos de Application.
+       ADO.NET con Npgsql (sin ORM), stores de Identity, R2, Resend, Turnstile,
+       SkiaSharp y tareas en segundo plano. -->
+  <PropertyGroup>
+    <RootNamespace>MisionDeDiosPeru.Infrastructure</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Framework compartido de ASP.NET Core: Identity, DI, Options y Hosting
+         sin añadir paquetes NuGet ni versiones que mantener. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MisionDeDiosPeru.Application\MisionDeDiosPeru.Application.csproj" />
+  </ItemGroup>
+
+</Project>

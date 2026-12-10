@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- SHARED KERNEL: tipos transversales que usan todas las capas (Result, Error).
+       No referencia ningún proyecto ni paquete. -->
+  <PropertyGroup>
+    <RootNamespace>MisionDeDiosPeru.Shared</RootNamespace>
+  </PropertyGroup>
+
+</Project>
