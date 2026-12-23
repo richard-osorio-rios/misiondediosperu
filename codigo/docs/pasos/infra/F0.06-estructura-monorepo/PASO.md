@@ -1,5 +1,15 @@
 # F0.6 — Estructura del monorepo
 
+> **⚠️ Histórico: no aplicar.** Lo reemplazan:
+> - **ADR 0001** y `docs/ARQUITECTURA.md`: Clean Architecture en 5 proyectos `MisionDeDiosPeru.*` y `MisionDeDiosPeru.sln`. Se descartan `Mdp.slnx`, `Mdp.Core`, `Mdp.Api` y `Mdp.Migrator`.
+> - **ADR 0003:** un solo rol, `administrador`. Se descarta `editor`.
+> - **ADR 0004:** SQL en clases `*Queries`.
+> - **Plan 1.1, §2.1:** la estructura vigente del repositorio.
+>
+> La carpeta `archivos/` de este paso está obsoleta y debe borrarse. **La borras tú** (regla R2).
+>
+> Se conserva solo como registro (regla R15).
+
 > **Generado fuera de orden**, a pedido tuyo, antes de verificar F0.1–F0.5. Puedes leerlo y estudiarlo ya, pero **aplícalo después de F0.3**, en la rama `nextjs-dotnet`. Si lo aplicas en `main`, mezclas el sitio estático en producción con la reconstrucción.
 >
 > **Actualizado:** de este paso solo se aplican la raíz y `docs/`. F0.06a y F0.06b quedaron **reemplazados**: los proyectos `backend/` (con `Mdp.slnx` en su raíz) y `frontend/` se crean en **F1.01** y **F2.01**. Donde este texto dice `api/`, `api.Tests/`, `db/` o `web/`, léelo como `backend/`, `backend/tests/`, `backend/db/` y `frontend/`.

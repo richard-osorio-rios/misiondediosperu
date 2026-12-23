@@ -38,7 +38,7 @@ Es decir, **ya hay un solo repositorio**: `codigo/` no es un repositorio anidado
 ### 3.2 Propuesta (se ejecuta en F0.2–F0.4, cada paso con su PASO.md)
 | Paso | Qué | Comandos clave |
 |---|---|---|
-| F0.2 | Commit en `main` de lo pendiente | `git add index.html js/config.js llms.txt` → `git commit -m "feat: número de WhatsApp confirmado"` · `git add AUDITORIA-2026-12-08.md ANALISIS-PLAN-NEXTJS.md PLAN-DE-TRABAJO.md` → `git commit -m "docs: auditoría 08/12, análisis y plan 1.0"` |
+| F0.2 | Commit en `main` de lo pendiente | `git add index.html js/config.js llms.txt` → **⏸ Commit manual** `feat: número de WhatsApp confirmado` · `git add AUDITORIA-2026-12-08.md ANALISIS-PLAN-NEXTJS.md PLAN-DE-TRABAJO.md` → **⏸ Commit manual** `docs: auditoría 08/12, análisis y plan 1.0` |
 | F0.3 | Rama `nextjs-dotnet` y el contenido de `codigo/` a la raíz | `git switch -c nextjs-dotnet` · `Get-ChildItem -Force codigo \| Move-Item -Destination .` · `Remove-Item codigo` · `.gitattributes`, `.editorconfig` y `.gitignore` raíz · `git add --renormalize .` |
 | F0.4 | Sitio estático a `legacy/` y auditorías a `docs/auditorias/` | `git mv index.html css js assets robots.txt sitemap.xml llms.txt legacy/` · `git mv AUDITORIA*.md ANALISIS-PLAN-NEXTJS.md docs/auditorias/` · `git rm PLAN-DE-TRABAJO.md` (la 1.0 queda en el historial; la vigente es `docs/PLAN-DE-TRABAJO.md`) |
 

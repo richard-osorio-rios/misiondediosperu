@@ -40,18 +40,25 @@ Get-ChildItem -Force codigo | Move-Item -Destination .
 Get-ChildItem -Force codigo                        # debe estar vacía
 Remove-Item codigo
 
-# 2. Commit de normalización (solo afecta a los archivos ya versionados: el sitio estático)
+# 2. Preparar el commit de normalización (solo afecta a los archivos ya versionados: el sitio estático)
 git add .gitattributes .editorconfig .gitignore
 git add --renormalize .
 git status --short
-git commit -m "chore: normalizar fines de línea con .gitattributes y .editorconfig"
+```
 
-# 3. Commit del monorepo
+> **⏸ Commit manual 1:** lo que dejó en el índice `--renormalize`, más `.gitattributes`, `.editorconfig` y `.gitignore`.
+> Mensaje sugerido: `chore: normalizar fines de línea con .gitattributes y .editorconfig`
+
+```powershell
+# 3. Preparar el commit del monorepo
 git add backend frontend database deploy docs .github README.md
 git status --short | Select-String -Pattern '/(bin|obj|node_modules|\.next)/'   # debe salir vacío
 git diff --staged --stat | Select-Object -Last 1
-git commit -m "feat: monorepo Next.js + ASP.NET Core (backend, frontend, database, deploy, docs, CI)"
 ```
+
+> **⏸ Commit manual 2:** `backend/`, `frontend/`, `database/`, `deploy/`, `docs/`, `.github/` y `README.md`.
+> Mensaje sugerido: `feat: monorepo Next.js + ASP.NET Core (backend, frontend, database, deploy, docs, CI)`
+> **Antes de confirmar:** el `Select-String` de arriba debe salir vacío.
 
 ## Archivos
 | Archivo | Acción |
@@ -88,8 +95,11 @@ git status --short            # .env NO debe aparecer
 Remove-Item .env
 ```
 
-## Commit sugerido
+## ⏸ Commit manual
 Los dos de la sección de comandos.
+
+## Correcciones
+- **09/12/2026 (EVIDENCIA H11, regla R4):** se quitaron los `git commit` de los comandos. Ahora hay pausas **⏸ Commit manual**. La rama `nextjs-dotnet` la creas tú con `git switch -c`.
 
 ## Cambio de regla (te toca confirmarlo)
 Desde este paso `codigo/` ya no existe. Propuesta para la regla 2:

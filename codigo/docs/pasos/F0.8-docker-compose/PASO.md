@@ -51,10 +51,13 @@ docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml up -d
 docker compose -f deploy/compose.yaml ps          # postgres (healthy), caddy (running)
 curl.exe -i http://localhost:8080                 # 200 "en construcción", sin cabecera Server
 
-# 3. Commit
+# 3. Preparar el commit
 git add deploy README.md
-git commit -m "chore(deploy): compose base con red interna, secretos y caddy (F0.8)"
+git status --short deploy                         # postgres_password.txt NO debe aparecer
 ```
+
+> **⏸ Commit manual:** `deploy/` y `README.md`. Si ya entraron en el commit del monorepo (F0.3), no hay nada que confirmar.
+> Mensaje sugerido: `chore(deploy): compose base con red interna, secretos y caddy (F0.8)`
 
 ## Archivos
 | Archivo | Acción |
@@ -106,5 +109,8 @@ Test-NetConnection localhost -Port 5432 | Select-Object TcpTestSucceeded
 docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml up -d   # volver al modo desarrollo
 ```
 
-## Commit sugerido
+## ⏸ Commit manual
 `chore(deploy): compose base con red interna, secretos y caddy (F0.8)`
+
+## Correcciones
+- **09/12/2026 (EVIDENCIA H11, regla R4):** se quitó `git commit` de los comandos. Ahora hay una pausa **⏸ Commit manual** y una comprobación de que el secreto no entra al índice.

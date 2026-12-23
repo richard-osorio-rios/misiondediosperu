@@ -36,28 +36,37 @@ En `AUDITORIA-2026-12-08.md`:
 - **Línea 144:** reemplaza el texto por:
   > 3. Hacer commit de los cambios pendientes (F0.2).
 
-### 2. Commits
+### 2. Commits (los haces tú, a mano)
 ```powershell
 cd D:\ProyectosWeb\MisiondeDiosPeru
 git status --short --branch               # ## main...origin/main
 
-# Commit 1: producto
+# Preparar el commit 1: producto
 git diff -- index.html js/config.js llms.txt
 git add index.html js/config.js llms.txt
-git diff --staged --stat
-git commit -m "feat: número de WhatsApp confirmado (+51 986 242 387)"
-
-# Commit 2: documentación
-git add AUDITORIA-2026-12-08.md ANALISIS-PLAN-NEXTJS.md PLAN-DE-TRABAJO.md
-git diff --staged --stat
-git commit -m "docs: auditoría 08/12, análisis Next.js y plan de trabajo 1.0"
-
-git status --short --branch               # solo debe quedar: ?? codigo/
-git log --oneline -3
-git push origin main
+git diff --staged --stat                  # solo los 3 archivos
 ```
 
-⚠️ **El `push` publica el número de WhatsApp en el sitio**, si el hosting despliega desde `main`. El número ya está confirmado por la ONG, así que es el comportamiento esperado. Si no quieres publicarlo todavía, omite el `push` y hazlo antes de F0.3.
+> **⏸ Commit manual 1:** `index.html`, `js/config.js`, `llms.txt`
+> Mensaje sugerido: `feat: número de WhatsApp confirmado (+51 986 242 387)`
+
+```powershell
+# Preparar el commit 2: documentación
+git add AUDITORIA-2026-12-08.md ANALISIS-PLAN-NEXTJS.md PLAN-DE-TRABAJO.md
+git diff --staged --stat                  # solo los 3 documentos
+```
+
+> **⏸ Commit manual 2:** `AUDITORIA-2026-12-08.md`, `ANALISIS-PLAN-NEXTJS.md`, `PLAN-DE-TRABAJO.md`
+> Mensaje sugerido: `docs: auditoría 08/12, análisis Next.js y plan de trabajo 1.0`
+
+```powershell
+git status --short --branch               # solo debe quedar: ?? codigo/
+git log --oneline -3
+```
+
+> **⏸ Push manual:** `main` hacia `origin`, **después** del ataque de prueba de este paso.
+
+⚠️ **El push publica el número de WhatsApp en el sitio**, si el hosting despliega desde `main`. El número ya está confirmado por la ONG, así que es el comportamiento esperado. Si no quieres publicarlo todavía, deja el push para antes de F0.3.
 
 ## Archivos
 | Archivo | Acción |
@@ -84,9 +93,12 @@ Verifica que no subiste secretos ni rutas locales:
 ```powershell
 git show HEAD~1 HEAD | Select-String -Pattern 'password|secret|apikey|api_key|token|D:\\'
 ```
-**Resultado esperado: ninguna coincidencia.** Si aparece algo, **no hagas `push`**: corrígelo con `git commit --amend` mientras el commit siga siendo local.
+**Resultado esperado: ninguna coincidencia.** Si aparece algo, **no hagas el push**: corrige el commit a mano mientras siga siendo local.
 
-## Commit sugerido
+## ⏸ Commit manual
 Los dos de la sección de comandos:
 - `feat: número de WhatsApp confirmado (+51 986 242 387)`
 - `docs: auditoría 08/12, análisis Next.js y plan de trabajo 1.0`
+
+## Correcciones
+- **09/12/2026 (EVIDENCIA H11, regla R4):** se quitaron `git commit` y `git push` de los comandos. Ahora hay pausas **⏸ Commit manual** y **⏸ Push manual**.

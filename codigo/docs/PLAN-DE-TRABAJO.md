@@ -1,7 +1,7 @@
 # Plan de trabajo — Reconstrucción de Misión de Dios Perú (Next.js + ASP.NET Core)
 
 **Versión:** 1.1 · 9 de diciembre de 2026 · **Reemplaza a:** la 1.0 del 8 de diciembre (`/PLAN-DE-TRABAJO.md` en la raíz)
-**Documentos relacionados:** [`ARQUITECTURA.md`](ARQUITECTURA.md) · [`adr/`](adr/README.md) · [`threat-model.md`](threat-model.md) · [`trazabilidad.md`](trazabilidad.md) · [`AUDITORIA-CAMBIOS-2026-12-09.md`](AUDITORIA-CAMBIOS-2026-12-09.md) · bitácora [`pasos/README.md`](pasos/README.md) · auditorías [`auditorias/`](auditorias/) (05/12 y 08/12; se mueven ahí en F0.4)
+**Documentos relacionados:** [`ARQUITECTURA.md`](ARQUITECTURA.md) · [`adr/`](adr/README.md) · [`threat-model.md`](threat-model.md) · [`trazabilidad.md`](trazabilidad.md) · [`AUDITORIA-CAMBIOS-2026-12-09.md`](AUDITORIA-CAMBIOS-2026-12-09.md) (histórico, no aplicar) · bitácora [`pasos/README.md`](pasos/README.md) · auditorías [`auditorias/`](auditorias/) (05/12 y 08/12; se mueven ahí en F0.4)
 
 > ⚠️ **Puede estar desactualizado.** Antes de cada fase, revisa en la documentación oficial lo marcado con ⚠️: Next.js 16.5, .NET 11, PostgreSQL 18, Node 26, OWASP ASVS 5.0 y el reglamento de la Ley 29733 (D.S. 016-2024-JUS).
 

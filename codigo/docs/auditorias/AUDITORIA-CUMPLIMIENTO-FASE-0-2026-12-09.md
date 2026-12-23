@@ -163,8 +163,8 @@ Fuentes: **ARQ** = `AUDITORIA-ARQUITECTURA-2026-12-09.md` · **EVI** = `EVIDENCI
 | CUM A1 · EVI H5 | 🔴 | `package-lock.json` con ESLint 10, el fork `-x` y `typescript7` | Tú: bloque 1 del guion (`npm install`) | Antes del commit manual 4 |
 | EVI H1 | 🔴 | npm global en 12.2.3 | Tú: bloque 0 del guion | Antes del bloque 1 |
 | EVI H8 | 🟡 | Posibles procesos vivos (API, `next start`) | Tú: EVI §6, comando 2 | Antes del bloque 1 (bloquean `bin/` y `.next/`) |
-| EVI H11 | 🟡 | `git commit`/`git push` todavía escritos en `F0.2`, `F0.3`, `F0.4`, `F0.8`, `F0.11/PASO.md` y `CORRECCIONES-2026-12-09.md` | Claude: convertirlos en pausas **⏸ Commit manual** | Cuando lo pidas |
-| CUM M3 | 🟠 | Documentos desfasados (ESLint 10, `stored-procedures`, `Mdp.*`, `editor`) | Claude: nota "Histórico" o borrado de `F0.06…/archivos/` | Cuando lo pidas |
+| EVI H11 | 🟡 | `git commit`/`git push` escritos en `F0.2`, `F0.3`, `F0.4`, `F0.8`, `F0.11/PASO.md` y `CORRECCIONES-2026-12-09.md` | ✅ diseño: convertidos en pausas **⏸ Commit manual / Push manual** (09/12) · ⏳ tu verificación: `Select-String -Path codigo\docs\pasos\*\PASO.md, codigo\docs\pasos\CORRECCIONES-2026-12-09.md -Pattern '^\s*git (commit\|push)'` → vacío (solo cuenta las líneas de comando, no las notas de "Correcciones") | Hecho |
+| CUM M3 | 🟠 | Documentos desfasados (ESLint 10, `stored-procedures`, `Mdp.*`, `editor`) | ✅ diseño (09/12): nota "Histórico" en `AUDITORIA-CAMBIOS-2026-12-09.md` y `infra/F0.06…/PASO.md`, y enlace marcado en el plan · ⏳ **tú borras** `docs/pasos/infra/F0.06-estructura-monorepo/archivos/` (R2) | Corrección 2 |
 | CUM B1 | 🟡 | Carpetas `infra/F0.01`, `infra/F0.06` frente a `F0.N-…` | Claude: renombrar y actualizar enlaces | Cuando lo pidas |
 | CUM A2 (rel.) | 🟡 | ADR 0005/0006: npm "fijado" frente a un rango, y excepción global no escrita | Claude: aclarar los ADR | Cuando lo pidas |
 | CUM M2 | 🟠 | `AllowedHosts: "*"` | Claude en F1 (Options) | F1.4 |

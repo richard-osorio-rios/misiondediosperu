@@ -37,9 +37,10 @@ git rm PLAN-DE-TRABAJO.md
 # En la raíz solo debe quedar esto:
 git ls-files | Where-Object { $_ -notmatch '^(backend|frontend|database|deploy|docs|legacy|\.github)/' }
 #   .editorconfig  .gitattributes  .gitignore  README.md
-
-git commit -m "chore: sitio estático a legacy/ y auditorías a docs/auditorias/"
 ```
+
+> **⏸ Commit manual:** los movimientos de `git mv` y el borrado de `PLAN-DE-TRABAJO.md` (ya están en el índice).
+> Mensaje sugerido: `chore: sitio estático a legacy/ y auditorías a docs/auditorias/`
 Si la carpeta `.vscode` no estaba versionada, muévela a mano: `Move-Item .vscode legacy\`.
 
 ## Archivos
@@ -66,5 +67,8 @@ Select-String -Path deploy\*.yaml, deploy\caddy\Caddyfile -Pattern 'legacy'
 ```
 **Resultado esperado:** ninguna coincidencia.
 
-## Commit sugerido
+## ⏸ Commit manual
 `chore: sitio estático a legacy/ y auditorías a docs/auditorias/`
+
+## Correcciones
+- **09/12/2026 (EVIDENCIA H11, regla R4):** se quitó `git commit` de los comandos. Ahora hay una pausa **⏸ Commit manual**.

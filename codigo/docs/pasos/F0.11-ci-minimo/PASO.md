@@ -29,11 +29,16 @@ cd backend
 dotnet restore MisionDeDiosPeru.sln
 cd ..
 
-# 2. Commit y PR
+# 2. Preparar el commit
 git add .github backend
-git commit -m "ci: CI mínimo con build, pruebas, gitleaks y dependabot (F0.11)"
-git push -u origin nextjs-dotnet
+git status --short | Select-String -Pattern '/(bin|obj)/'   # debe salir vacío
 ```
+
+> **⏸ Commit manual:** `.github/` y los `packages.lock.json` de `backend/`. Si ya entraron en el commit del monorepo (F0.3), no hay nada que confirmar.
+> Mensaje sugerido: `ci: CI mínimo con build, pruebas, gitleaks y dependabot (F0.11)`
+>
+> **⏸ Push manual:** `nextjs-dotnet` hacia `origin`. La primera vez, con seguimiento del remoto.
+
 Luego abre un PR de prueba en GitHub hacia `nextjs-dotnet`.
 
 ## Archivos
@@ -67,5 +72,8 @@ Luego abre un PR de prueba en GitHub hacia `nextjs-dotnet`.
 2. Abre el PR: el job **secretos debe fallar**.
 3. Después borra la rama. **No la fusiones:** el secreto quedaría en el historial.
 
-## Commit sugerido
+## ⏸ Commit manual
 `ci: CI mínimo con build, pruebas, gitleaks y dependabot (F0.11)`
+
+## Correcciones
+- **09/12/2026 (EVIDENCIA H11, regla R4):** se quitaron `git commit` y `git push` de los comandos. Ahora hay pausas **⏸ Commit manual** y **⏸ Push manual**.

@@ -206,7 +206,7 @@ Las fuentes son las transcripciones locales de Claude Code, en `C:\Users\DELL\.c
 - **Estado:** igual lo corregí hoy, en S3:
   - `GUION-FASE-0.md` ya no tiene `git commit` ni `git push`; en su lugar hay pausas **⏸ Commit manual**.
   - Quedó en mi memoria (`commits-manuales.md`).
-  - Siguen teniendo `git commit` en su sección "commit sugerido": `F0.2`, `F0.3`, `F0.4`, `F0.8` y `F0.11/PASO.md`, y `CORRECCIONES-2026-12-09.md`. Los convierto si me lo pides.
+  - ~~Siguen teniendo `git commit` en su sección "commit sugerido": `F0.2`, `F0.3`, `F0.4`, `F0.8` y `F0.11/PASO.md`, y `CORRECCIONES-2026-12-09.md`. Los convierto si me lo pides.~~ **Convertidos el 09/12 (corrección 1 de la §9.2 del prompt maestro):** ya no hay `git commit` ni `git push` en ningún PASO.md. Verificación: ver `AUDITORIA-CUMPLIMIENTO-FASE-0-2026-12-09.md` §5.1. ⏳ hasta tu "listo".
 
 ---
 

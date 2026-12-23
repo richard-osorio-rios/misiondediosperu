@@ -1,5 +1,15 @@
 # Auditoría de cambios — 08 y 09/12/2026
 
+> **⚠️ Histórico: no aplicar.** Lo reemplazan:
+> - **ADR 0005:** ESLint 9.39.5 + `eslint-config-next` 16.5.1 y un solo TypeScript 6.0.3. Se revierten ESLint 10, TypeScript 7.0.2 y el fork `eslint-plugin-jsx-a11y-x`.
+> - **ADR 0004:** SQL en clases `*Queries`; se elimina `database/stored-procedures/`. La decisión 🔶 de la §5 está cerrada.
+> - **ADR 0003:** un solo rol, `administrador`. Se quita `editor`.
+> - **`docs/auditorias/AUDITORIA-ARQUITECTURA-2026-12-09.md`:** las pruebas pasan de 28 a 33.
+>
+> Además, según `EVIDENCIA-INCUMPLIMIENTOS-CLAUDE-2026-12-09.md` (H2), las "evidencias" de este documento salieron de comandos que Claude ejecutó sin permiso. **No valen como evidencia de cierre.** La evidencia válida es tu transcripción de `GUION-FASE-0.md`.
+>
+> Se conserva como registro (regla R15).
+
 Alcance: todo lo hecho dentro de `/codigo` desde que se creó la estructura de los proyectos. Cada punto se comprobó ejecutándolo.
 
 ## 1. Resumen
